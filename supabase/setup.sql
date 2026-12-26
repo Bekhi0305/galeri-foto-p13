@@ -51,3 +51,34 @@ begin
     alter publication supabase_realtime add table public.photos;
   end if;
 end $$;
+
+-- 4. Bucket Storage 'photos' (public agar imageUrl dapat langsung ditampilkan)
+insert into storage.buckets (id, name, public)
+values ('photos', 'photos', true)
+on conflict (id) do nothing;
+
+-- Kebijakan RLS pada storage.objects untuk bucket 'photos'
+drop policy if exists "Allow public read bucket photos" on storage.objects;
+create policy "Allow public read bucket photos"
+  on storage.objects for select
+  to anon, authenticated
+  using (bucket_id = 'photos');
+
+drop policy if exists "Allow public upload bucket photos" on storage.objects;
+create policy "Allow public upload bucket photos"
+  on storage.objects for insert
+  to anon, authenticated
+  with check (bucket_id = 'photos');
+
+drop policy if exists "Allow public update bucket photos" on storage.objects;
+create policy "Allow public update bucket photos"
+  on storage.objects for update
+  to anon, authenticated
+  using (bucket_id = 'photos')
+  with check (bucket_id = 'photos');
+
+drop policy if exists "Allow public delete bucket photos" on storage.objects;
+create policy "Allow public delete bucket photos"
+  on storage.objects for delete
+  to anon, authenticated
+  using (bucket_id = 'photos');
