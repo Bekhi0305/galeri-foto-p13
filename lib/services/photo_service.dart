@@ -1,6 +1,3 @@
-/// Kontrak bersama PhotoService (Studi Kasus 1: Galeri Foto - P13)
-/// Dikerjakan oleh Mahasiswa C (Galih - Form & Dokumentasi)
-
 import '../models/photo.dart';
 
 abstract class PhotoService {
