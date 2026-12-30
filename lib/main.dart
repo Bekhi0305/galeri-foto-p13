@@ -1,7 +1,22 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'app_info.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final configString = await rootBundle.loadString('env.json');
+  final config = jsonDecode(configString);
+
+  await Supabase.initialize(
+    url: config['SUPABASE_URL'],
+    publishableKey: config['SUPABASE_ANON_KEY'],
+  );
+
   runApp(const GaleriFotoApp());
 }
 
