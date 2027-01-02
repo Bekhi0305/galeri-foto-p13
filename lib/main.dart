@@ -16,8 +16,8 @@ Future<void> main() async {
   final config = jsonDecode(configString);
 
   await Supabase.initialize(
-    url: config['SUPABASE_URL'],
-    publishableKey: config['SUPABASE_ANON_KEY'],
+    url: config[' https://gphobbxzvvuehqaskpaa.supabase.co'],
+    publishableKey: config['sb_publishable_P7iuJ1FjoiJGRAhWLic4MQ_wEeHUg08'],
   );
 
   runApp(const GaleriFotoApp());
